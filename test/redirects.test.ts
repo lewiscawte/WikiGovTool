@@ -14,8 +14,8 @@ const REDIRECTS: Record<string, string> = { Q142154519: 'Q142154047', Q142154420
 
 beforeEach(() => {
   mock.method(console, 'log', () => {});
-  mock.method(globalThis, 'fetch', async (url: string) => {
-    const query = decodeURIComponent(String(url));
+  mock.method(globalThis, 'fetch', async (_url: string, init?: RequestInit) => {
+    const query = new URLSearchParams(String(init?.body)).get('query') ?? '';
     const asked = [...(query.match(/VALUES \?item \{([^}]*)\}/)?.[1].matchAll(/wd:(Q\d+)/g) ?? [])].map((m) => m[1]);
     const bindings = asked.filter((q) => REDIRECTS[q]).map((q) => ({ item: entity(q), target: entity(REDIRECTS[q]) }));
     return new Response(JSON.stringify({ results: { bindings } }));

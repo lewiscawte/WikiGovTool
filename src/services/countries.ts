@@ -34,8 +34,7 @@ ORDER BY ?countryLabel`;
 
 export async function listCountries(): Promise<CountryRef[]> {
   return countriesCache.getOrFetch(CACHE_KEY, async () => {
-    const url = `${config.wikidataSparqlEndpoint}?query=${encodeURIComponent(COUNTRIES_QUERY)}&format=json`;
-    const data = await upstreamJson(url, 'Wikidata');
+    const data = await upstreamJson(config.wikidataSparqlEndpoint, 'Wikidata', new URLSearchParams({ query: COUNTRIES_QUERY, format: 'json' }));
     return (data.results?.bindings ?? []).map((b: any) => ({
       qid: b.country.value.replace('http://www.wikidata.org/entity/', ''),
       label: b.countryLabel?.value ?? '',

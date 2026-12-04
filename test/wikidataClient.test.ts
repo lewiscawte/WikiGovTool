@@ -17,9 +17,15 @@ const historyRow = (position: string, person: string) => ({
   personLabel: { value: person },
 });
 
+// SPARQL is POSTed as a form; other Wikidata reads carry their parameters in the URL.
+function queryOf(args: unknown[]): string {
+  const body = (args[1] as RequestInit | undefined)?.body;
+  return body ? new URLSearchParams(String(body)).get('query')! : decodeURIComponent(String(args[0]));
+}
+
 // The QIDs in a SPARQL request's VALUES clause.
 function requestedQids(call: { arguments: unknown[] }): string[] {
-  const query = decodeURIComponent(String(call.arguments[0]));
+  const query = queryOf(call.arguments);
   return [...(query.match(/VALUES \?\w+ \{([^}]*)\}/)?.[1].matchAll(/wd:(Q\d+)/g) ?? [])].map((m) => m[1]);
 }
 
@@ -94,15 +100,15 @@ const COUNTRY_OFFICES: Record<string, string[]> = {
 const PARENTS: Record<string, string[]> = { Q3000: ['Q83307'] };
 
 function stubCabinetSparql() {
-  return mock.method(globalThis, 'fetch', async (url: string) => {
-    const query = decodeURIComponent(String(url));
+  return mock.method(globalThis, 'fetch', async (url: string, init?: RequestInit) => {
+    const query = queryOf([url, init]);
     const closure = query.match(/wdt:P279\* wd:(Q\d+)/);
     if (closure) return sparqlBody(SUBCLASSES[closure[1]].map((q) => ({ sub: entity(q) })));
     const country = query.match(/wdt:P1001 wd:(Q\d+)/);
     if (country) {
       return sparqlBody(COUNTRY_OFFICES[country[1]].flatMap((q) => (PARENTS[q] ?? ['Q1']).map((parent) => ({ position: entity(q), parent: entity(parent) }))));
     }
-    return sparqlBody(requestedQids({ arguments: [url] }).map((q) => ({
+    return sparqlBody(requestedQids({ arguments: [url, init] }).map((q) => ({
       position: entity(q),
       positionLabel: { value: `Office ${q}` },
       ...(q === 'Q902' ? { dept: entity('Q7000'), deptLabel: { value: 'Ministry of Q902' } } : {}),
@@ -110,7 +116,7 @@ function stubCabinetSparql() {
   });
 }
 
-const isClosureQuery = (call: { arguments: unknown[] }) => /wdt:P279\*/.test(decodeURIComponent(String(call.arguments[0])));
+const isClosureQuery = (call: { arguments: unknown[] }) => /wdt:P279\*/.test(queryOf(call.arguments));
 
 test('cabinet positions are the country offices in an executive class, best bucket first', async () => {
   stubCabinetSparql();

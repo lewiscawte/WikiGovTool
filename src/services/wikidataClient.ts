@@ -364,8 +364,7 @@ export async function fetchDeputyPairs(qids: string[]): Promise<DeputyPair[]> {
     .map((juniorQid) => ({ seniorQid, juniorQid })));
 }
 async function runSparql(query: string): Promise<any[]> {
-  const url = `${config.wikidataSparqlEndpoint}?query=${encodeURIComponent(query)}&format=json`;
-  const data = await wdFetch(url);
+  const data = await upstreamJson(config.wikidataSparqlEndpoint, 'Wikidata', new URLSearchParams({ query, format: 'json' }));
   return data.results?.bindings ?? [];
 }
 

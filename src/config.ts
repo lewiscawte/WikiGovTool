@@ -4,7 +4,7 @@ export const config = {
   port: Number(process.env.PORT) || 3000,
   sessionSecret: process.env.SESSION_SECRET || 'dev-secret-change-me',
   wikimediaContact: process.env.WIKIMEDIA_CONTACT || 'lewiscawte@googlemail.com',
-  wikidataSparqlEndpoint: process.env.WIKIDATA_SPARQL_ENDPOINT || 'https://query.wikidata.org/sparql',
+  wikidataSparqlEndpoint: process.env.WIKIDATA_SPARQL_ENDPOINT || 'https://query-next.wikidata.org/sparql',
   wikidataApi: process.env.WIKIDATA_API || 'https://www.wikidata.org/w/api.php',
   wikipediaApi: process.env.WIKIPEDIA_API || 'https://en.wikipedia.org/w/api.php',
   // Change tags applied to every edit this tool makes on Wikidata (comma-separated). Each must
