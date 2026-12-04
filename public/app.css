@@ -243,6 +243,7 @@ input[type="date"].headline-control::-webkit-calendar-picker-indicator { opacity
 .office-open:focus-visible::after { outline: 2px solid var(--blue); outline-offset: -2px; }
 .office-dept { font-size: var(--t-xs); color: var(--ink-muted); }
 .office-holder { grid-column: 2 / span 2; font-size: var(--t-sm); }
+.office .other-holders { grid-column: 2 / span 2; min-width: 0; }
 .tenure { color: var(--ink-muted); white-space: nowrap; }
 .tenure:not(:empty)::before { content: ", "; }
 .office-empty { color: var(--ink-muted); font-style: italic; }
@@ -545,7 +546,7 @@ input[type="date"].headline-control::-webkit-calendar-picker-indicator { opacity
   .office { grid-template-columns: 40px minmax(0, 1fr); }
   .office .portrait-sm { width: 40px; }
   .link-state { grid-column: 2; grid-row: auto; order: 1; }
-  .office-holder, .deputies { grid-column: 2; }
+  .office-holder, .deputies, .office .other-holders { grid-column: 2; }
   .grid-2 { grid-template-columns: 1fr; }
   .dept-dialog-body { grid-template-columns: 1fr; }
   .compare-row { grid-template-columns: 1fr 32px; }
