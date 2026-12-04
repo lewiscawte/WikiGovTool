@@ -142,6 +142,9 @@ function buildHistoryQuery(qids: string[]): string {
   VALUES ?position { ${qids.map((q) => `wd:${q}`).join(' ')} }
   ?person p:P39 ?statement .
   ${matching('?statement ps:P39', 'position')}
+  # Fictional characters (fictional entity, Q14897293) hold offices too, e.g. presidents from TV.
+  # Items also typed human stay: deified or legendary real people such as Imhotep.
+  FILTER(EXISTS { ?person wdt:P31 wd:Q5 } || NOT EXISTS { ?person wdt:P31/wdt:P279* wd:Q14897293 })
   OPTIONAL { ?statement pq:P580 ?start. }
   OPTIONAL { ?statement pq:P582 ?end. }
   OPTIONAL {
