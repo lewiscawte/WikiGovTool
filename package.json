@@ -20,7 +20,7 @@
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/express-session": "^1.18.0",
-    "@types/node": "^20.14.0",
+    "@types/node": "^26.6.12",
     "@types/simple-oauth2": "^5.0.8",
     "tsx": "^4.23.16",
     "typescript": "^5.5.3"
