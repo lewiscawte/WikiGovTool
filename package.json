@@ -25,5 +25,8 @@
     "tsx": "^4.23.16",
     "typescript": "^5.5.3"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": "26.x"
+  }
 }
