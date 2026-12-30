@@ -69,7 +69,7 @@ saved through this tool show straight away, marked as waiting, until Wikidata's 
 
 ## Running it locally
 
-Requires Node.js 20 or later.
+Requires Node.js 26.
 
 ```sh
 npm install
