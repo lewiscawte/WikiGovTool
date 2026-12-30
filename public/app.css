@@ -280,6 +280,11 @@ input[type="date"].headline-control::-webkit-calendar-picker-indicator { opacity
 .empty-state { padding: var(--gap-6) 0; color: var(--ink-muted); max-width: 60ch; }
 
 /* Departments */
+/* About page */
+.about section { border-top: 1px solid var(--rule); padding: var(--gap-6) 0; }
+.about h2 { font: 600 var(--t-2xl) var(--serif); margin-bottom: var(--gap-3); }
+.about p { max-width: 70ch; font: var(--t-lg)/1.6 var(--serif); }
+
 .departments-section { border-top: 1px solid var(--rule); padding-top: var(--gap-6); }
 .departments-section + .departments-section { margin-top: var(--gap-8); }
 .department-grid { columns: 2 380px; column-gap: var(--gap-6); }
@@ -570,4 +575,5 @@ input[type="date"].headline-control::-webkit-calendar-picker-indicator { opacity
   border-top: 1px solid var(--rule-soft);
   font-size: var(--t-xs); color: var(--ink-muted);
 }
-.site-footer a { color: inherit; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.site-footer a { color: inherit; }
+#versionInfo a { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
