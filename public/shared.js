@@ -87,6 +87,9 @@ async function showVersion() {
 }
 showVersion();
 
+// Carries the country and date through pages without a masthead (About); initMasthead takes over elsewhere.
+document.querySelectorAll('[data-view-link]').forEach((a) => { a.href = a.dataset.viewLink + location.search; });
+
 function isViewingToday() {
   return Number(slider.value) === dayIndexFor(new Date());
 }

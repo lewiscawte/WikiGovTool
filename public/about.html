@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cabinet Explorer: About</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://tools-static.wmflabs.org" crossorigin>
+<link rel="stylesheet" href="https://tools-static.wmflabs.org/fontcdn/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -15,8 +14,8 @@
   <div class="toolbar">
     <span class="brand">Cabinet Explorer</span>
     <nav class="views" aria-label="View">
-      <a href="departments.html">Departments</a>
-      <a href="index.html">Offices</a>
+      <a href="departments.html" data-view-link="departments.html">Departments</a>
+      <a href="index.html" data-view-link="index.html">Offices</a>
       <a href="about.html" aria-current="page">About</a>
     </nav>
   </div>
@@ -27,38 +26,39 @@
 <main class="content about">
   <section>
     <h2>What this tool does</h2>
-    <p>This tool provides a basic editing interface to edit government positions and departments, with some interlinked logic to keep Wikidata items linked up as appropriate.</p>
+    <p>This tool checks that Wikidata and English Wikipedia agree about governments: who held which office, when, and how departments and offices fit together. It also provides a basic interface for editing government positions and departments, with some interlinked logic to keep Wikidata items linked up as appropriate.</p>
   </section>
-  
+
   <section>
     <h2>The idea</h2>
-    <p>The origins of this tool live in Reddit politican roleplaying games and the COVID-19 pandemic. The creator of this tool, who is also a wiki editor, was running into issues getting reliable information on some basic topics such as incumbent politicians and government cabinet/offices positions in the country to take as the base data for their nations. So began a tiring campaign of trying to find and correct the data across English Wikipedia and Wikidata by hand.</p>
-    <p>Fast-forward to the COVID-19 pandemic and said bored University student was locked down 200 miles from home and looking for a project to work on during the remote Wikimedia 2020 hackathon. The first version of this tool was written in PHP primarily as an attempt to understand the API as many tools had started popping up.</p>
-    <p>Ultimately the hackathon finished and the tool was two PHP scripts that pulled a few basic items of data from the Wikidata API, and life went on, the tool and project fell down the priority list.</p>
-    <p>Then comes the AI boom. Having spent days successfully hand writing patches for MediaWiki core and extensions, boredom kicked in and this git repository caught an eye.</p>
-    <p>As a test of Claude's newest model (Opus 5), and to practice Typescript, this tool began to take shape. A basic data visualiser began to take shape, gradually refined over the last day of the event. Tokens continued to get burnt until a reasonable proof of concept was running locally, and then as a project in the Wikimedia Netherlands Mini-Hackathon 2026 in Den Haag, we learnt how to deploy to Toolforge.</p>
-    <p>OAuth followed the same day, and the editing interface was then refined over the following months, working to build a tool closer to the goal of providing a accurate and clear data graph of government structures in Wikidata.</p>
+    <p>The origins of this tool live in Reddit political roleplaying games. The creator of this tool, who is also a wiki editor, was running into issues getting reliable information on some basic topics, such as incumbent politicians and cabinet positions, to use as the base data for their nations. So began a tiring campaign of trying to find and correct the data across English Wikipedia and Wikidata by hand.</p>
+    <p>Fast-forward to the COVID-19 pandemic, and said creator, now a bored university student, was locked down 200 miles from home and looking for a project to work on during the remote Wikimedia 2020 hackathon. The first version of this tool was written in PHP, primarily as an attempt to understand the API, as many tools had started popping up.</p>
+    <p>Ultimately the hackathon finished, and the tool was two PHP scripts that pulled a few basic items of data from the Wikidata API. Life went on, and the project fell down the priority list.</p>
+    <p>Then came the AI boom. After days of successfully handwriting patches for MediaWiki core and extensions, boredom kicked in and this git repository caught the creator's eye.</p>
+    <p>As a test of Claude's then-newest model (Opus 5), and to practise TypeScript, a basic data visualiser began to take shape and was gradually refined. Tokens continued to get burnt until a reasonable proof of concept was running locally. Then, as a project at the Wikimedia Netherlands Mini-Hackathon 2026 in Den Haag, we learnt how to deploy to Toolforge.</p>
+    <p>OAuth followed the same day, and the editing interface was then refined over the following months, working towards the goal of an accurate and clear data graph of government structures in Wikidata.</p>
   </section>
 
   <section>
     <h2>Where the data comes from</h2>
-    <p>The data in this tool comes from two primary sources - Wikidata, the online collaborative data repository via both the API and SPARQL query service, and additional data for comparison/import is parsed from "infoboxes" on the English Wikipedia, the world's largest collaborative encyclopedia. In future, we're hoping to be able to expand the tool to use/import data from other language sites that my have communities that are invested more closely in their own local politics.</p>
+    <p>The data in this tool comes from two primary sources. The main one is Wikidata, the online collaborative data repository, via both its API and its SPARQL query service. Additional data for comparison and import is parsed from "infoboxes" on the English Wikipedia, the world's largest collaborative encyclopaedia. In future, we're hoping to expand the tool to use data from other language Wikipedias, whose communities may be more closely invested in their own local politics.</p>
   </section>
 
   <section>
     <h2>How to use it</h2>
-    <p>This tool has an external/unauthenticated viewer mode that displays the data within Wikidata from today as far back as 1900. The tool defaults to the United States, but most countries are available from a dropdown menu at the top of the page.</p>
-    <p>A scrollbar features on the top of the page that allows the viewer to show the data as of a certain day in the past - finer control can be had by entering the date by clicking or typing in the highlighted date area.</p>
-    <p>The topbar houses a login button allowing the user to complete a login to a valid Wikimedia SUL account via OAuth. This unlocks the editing tools. Clicking on a department opens a dialog allowing the user to change select fields.</p>
-    <p>If political offices or officers are missing, a large add button allows these to be added through a dialog that searches Wikidata for existing item or creates new ones.</p>
-    <p>The bottom of each editing dialog allows the user to save the item temporarily in current view, or save the edit directly to Wikidata. The interface will always show the exact edits to be made with an additional confirmation to save these.</p>
-    <p>Edits to Wikidata are saved from the user's account, and must comply with Wikidata rules and policies. Misuse of the tool can result in a user receiving a ban.</p>
+    <p>You can view the data without logging in, for any date from 1900 to today. The tool defaults to the United States, but most countries are available from a dropdown menu at the top of the page.</p>
+    <p>Use the slider at the top of the page to move to a day in the past. For finer control, click the date in the page heading and pick or type one.</p>
+    <p>Opening an office compares its Wikidata values with the infoboxes on Wikipedia. Values that differ are flagged, and a Wikipedia value can be copied across.</p>
+    <p>To save changes, use the button in the top bar to log in with your Wikimedia account. Editing a department opens a dialog where you can change selected fields.</p>
+    <p>If an office, department or officeholder is missing, an add button opens a dialog that searches Wikidata for existing items or creates new ones.</p>
+    <p>Changes to anything with a Wikidata item are normally saved to Wikidata, and the exact edits are shown for you to confirm first. Offices and departments without an item can be added temporarily: everyone using the tool sees them, and they're lost when it restarts.</p>
+    <p>Edits to Wikidata are made from your own account, and must comply with Wikidata's rules and policies. Misusing the tool can result in your account being blocked.</p>
   </section>
 
   <section>
     <h2>Credits and contact</h2>
-    <p>This tool is maintained by Lewis Cawte [[User:Lcawte]]. Credit for it's creation can be attributed to Claude Opus and Lewis for the idea and prompting. Design features elements of Wikimedia Codex and free Google Fonts.</p>
-    <p>Data is provided from Wikidata under the CC-0 license and Wikipedia under the CC-BY-SA license.</p>
+    <p>This tool is maintained by Lewis Cawte (<a href="https://www.wikidata.org/wiki/User:Lcawte">User:Lcawte</a>). Credit for its creation goes to Claude Opus, and to Lewis for the idea and prompting. The design features elements of Wikimedia Codex and free Google Fonts.</p>
+    <p>Data comes from Wikidata under the CC0 licence and from Wikipedia under the CC BY-SA licence.</p>
   </section>
 </main>
 
