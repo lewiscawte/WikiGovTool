@@ -99,7 +99,7 @@ them all with their defaults.
 | `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` | The OAuth 2.0 consumer's client application key and secret |
 | `OAUTH_CALLBACK_URL` | Must match the consumer's registered callback |
 | `WIKIDATA_EDIT_TAGS` | Change tags added to every Wikidata edit (comma-separated). Each must already exist on Wikidata |
-| `GIT_COMMIT` | Commit shown in the footer, only needed where the server runs without a `.git` directory |
+| `GIT_COMMIT` | Commit shown in the footer, only needed where git is available neither to the build nor to the running server |
 | `CACHE_TTL_MS` | How long Wikipedia articles and Wikidata items are cached (default 15 minutes) |
 | `CACHE_HISTORY_TTL_MS` | How long officeholder histories stay fresh (default 6 hours) |
 | `CACHE_STRUCTURE_TTL_MS` | How long offices, departments and their links stay fresh (default 24 hours) |
