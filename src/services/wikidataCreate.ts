@@ -215,6 +215,7 @@ export function plannedStatements(item: NewItem): PlannedStatement[] {
     add('P571', time(item.inception));
   } else {
     add('P31', itemValue(item.departmentClassQid));
+    add('P1001', { item: item.countryQid });
     add('P17', { item: item.countryQid });
     add('P2388', itemValue(item.headOfficeQid));
     add('P571', time(item.inception));

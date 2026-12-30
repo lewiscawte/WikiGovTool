@@ -58,7 +58,7 @@ test('a department takes the country\'s own class where it has one, and a websit
     kind: 'department', countryQid: 'Q145', label: 'Department for Widgets', description: 'government department in the United Kingdom',
     departmentClassQid: 'Q2500378', headOfficeQid: 'Q7', website: 'https://www.gov.uk/widgets',
   });
-  assert.deepEqual(mainValues(buildNewItem(item)), [['P31', 'Q2500378'], ['P17', 'Q145'], ['P2388', 'Q7'], ['P856', 'https://www.gov.uk/widgets']]);
+  assert.deepEqual(mainValues(buildNewItem(item)), [['P31', 'Q2500378'], ['P1001', 'Q145'], ['P17', 'Q145'], ['P2388', 'Q7'], ['P856', 'https://www.gov.uk/widgets']]);
 });
 
 test('only the listed choices are accepted', () => {
