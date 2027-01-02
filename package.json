@@ -23,7 +23,7 @@
     "@types/express-session": "^1.18.0",
     "@types/node": "^26.6.12",
     "@types/simple-oauth2": "^5.0.8",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   },
   "private": true,
